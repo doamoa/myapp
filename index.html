@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:;" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>공원관리 창고 시스템</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- 타이틀바 -->
+  <div class="titlebar" id="titlebar">
+    <div class="titlebar-drag">
+      <div class="app-logo">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 9L12 3L21 9V20C21 20.55 20.55 21 20 21H15V15H9V21H4C3.45 21 3 20.55 3 20V9Z" fill="#4f8ef7"/></svg>
+      </div>
+      <span class="app-title">공원관리 창고 시스템</span>
+    </div>
+    <div class="titlebar-controls">
+      <button class="tb-btn" id="btn-minimize" title="최소화">
+        <svg width="12" height="12" viewBox="0 0 12 12"><rect x="1" y="5.5" width="10" height="1" fill="currentColor"/></svg>
+      </button>
+      <button class="tb-btn" id="btn-maximize" title="최대화">
+        <svg width="12" height="12" viewBox="0 0 12 12"><rect x="1.5" y="1.5" width="9" height="9" rx="1" stroke="currentColor" stroke-width="1" fill="none"/></svg>
+      </button>
+      <button class="tb-btn close" id="btn-close" title="닫기">
+        <svg width="12" height="12" viewBox="0 0 12 12"><line x1="1.5" y1="1.5" x2="10.5" y2="10.5" stroke="currentColor" stroke-width="1.2"/><line x1="10.5" y1="1.5" x2="1.5" y2="10.5" stroke="currentColor" stroke-width="1.2"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- 앱 레이아웃 -->
+  <div class="app-layout">
+
+    <!-- 사이드바 -->
+    <aside class="sidebar">
+      <nav class="nav-menu">
+        <div class="nav-group">
+          <span class="nav-group-label">자산관리</span>
+          <button class="nav-item active" data-page="dashboard">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" fill="currentColor" opacity=".8"/><rect x="14" y="3" width="7" height="7" rx="1.5" fill="currentColor" opacity=".8"/><rect x="3" y="14" width="7" height="7" rx="1.5" fill="currentColor" opacity=".8"/><rect x="14" y="14" width="7" height="7" rx="1.5" fill="currentColor" opacity=".8"/></svg>
+            대시보드
+          </button>
+          <button class="nav-item" data-page="equipment">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            장비 관리
+          </button>
+          <button class="nav-item" data-page="vehicles">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none"><path d="M5 17h14M5 17a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1l2-3h8l2 3h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2M5 17a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M15 17a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            차량 관리
+          </button>
+          <button class="nav-item" data-page="facilities">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none"><path d="M3 21h18M5 21V7l8-4v18M13 21V3l6 3v15M9 8h1M9 12h1M9 16h1M16 8h1M16 12h1M16 16h1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            시설 관리
+          </button>
+          <button class="nav-item" data-page="consumables">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none"><path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zM16 3H8L6 7h12l-2-4z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            소모품 관리
+          </button>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-group">
+          <span class="nav-group-label">일지관리</span>
+          <button class="nav-item" data-page="work-orders">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none"><rect x="5" y="2" width="14" height="20" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M9 7h6M9 11h6M9 15h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            작업지시서
+          </button>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-group">
+          <span class="nav-group-label">설정</span>
+          <button class="nav-item" data-page="categories">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/></svg>
+            분류 관리
+          </button>
+          <button class="nav-item" data-page="ai-settings">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M12 2a10 10 0 0 1 0 20A10 10 0 0 1 12 2z" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 2"/></svg>
+            AI 설정
+          </button>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="data-path-info" id="data-info">데이터 로드 중...</div>
+      </div>
+    </aside>
+
+    <!-- 메인 콘텐츠 -->
+    <main class="main-content">
+
+      <!-- 대시보드 -->
+      <section class="page active" id="page-dashboard">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">대시보드</h1>
+            <p class="page-subtitle">공원 현황을 한눈에 확인합니다</p>
+          </div>
+          <div class="header-actions">
+            <div class="search-box global-search-box">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="1.8"/><path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <input type="text" class="search-input" id="global-search" placeholder="전체 검색 (장비·차량·시설·소모품)..." />
+            </div>
+          </div>
+        </div>
+
+        <!-- 전체 검색 결과 -->
+        <div class="global-search-results" id="global-search-results" style="display:none"></div>
+
+        <div class="stats-grid" id="stats-grid">
+          <div class="stat-card" data-page="equipment">
+            <div class="stat-icon equipment">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="stat-info">
+              <div class="stat-value" id="stat-equipment">0</div>
+              <div class="stat-label">장비</div>
+            </div>
+            <div class="stat-arrow">→</div>
+          </div>
+          <div class="stat-card" data-page="vehicles">
+            <div class="stat-icon vehicles">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M5 17h14M5 17a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1l2-3h8l2 3h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2M5 17a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M15 17a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="stat-info">
+              <div class="stat-value" id="stat-vehicles">0</div>
+              <div class="stat-label">차량</div>
+            </div>
+            <div class="stat-arrow">→</div>
+          </div>
+          <div class="stat-card" data-page="facilities">
+            <div class="stat-icon facilities">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M3 21h18M5 21V7l8-4v18M13 21V3l6 3v15M9 8h1M9 12h1M9 16h1M16 8h1M16 12h1M16 16h1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="stat-info">
+              <div class="stat-value" id="stat-facilities">0</div>
+              <div class="stat-label">시설</div>
+            </div>
+            <div class="stat-arrow">→</div>
+          </div>
+          <div class="stat-card" data-page="consumables">
+            <div class="stat-icon consumables">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zM16 3H8L6 7h12l-2-4z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="stat-info">
+              <div class="stat-value" id="stat-consumables">0</div>
+              <div class="stat-label">소모품</div>
+            </div>
+            <div class="stat-arrow">→</div>
+          </div>
+        </div>
+
+        <!-- 최근 등록 -->
+        <div class="recent-section">
+          <div class="section-header">
+            <h2 class="section-title">최근 등록 항목</h2>
+          </div>
+          <div class="recent-list" id="recent-list">
+            <div class="empty-state small">
+              <span>등록된 항목이 없습니다</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 개선 체크리스트 -->
+        <div class="recent-section">
+          <div class="section-header">
+            <h2 class="section-title">📋 개선 체크리스트</h2>
+            <span class="checklist-progress" id="checklist-progress"></span>
+          </div>
+          <div class="checklist-wrap" id="checklist-wrap"></div>
+        </div>
+      </section>
+
+      <!-- 장비/차량/시설/소모품 공통 페이지 (JS로 동적 렌더링) -->
+      <section class="page" id="page-equipment"></section>
+      <section class="page" id="page-vehicles"></section>
+      <section class="page" id="page-facilities"></section>
+      <section class="page" id="page-consumables"></section>
+      <section class="page" id="page-categories"></section>
+      <section class="page" id="page-work-orders"></section>
+      <section class="page" id="page-ai-settings"></section>
+
+    </main>
+  </div>
+
+  <!-- 모달: 아이템 추가/수정 -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-title">항목 추가</h2>
+        <button class="modal-close" id="modal-close">
+          <svg width="20" height="20" viewBox="0 0 20 20"><line x1="3" y1="3" x2="17" y2="17" stroke="currentColor" stroke-width="1.8"/><line x1="17" y1="3" x2="3" y2="17" stroke="currentColor" stroke-width="1.8"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="modal-cancel">취소</button>
+        <button class="btn btn-primary" id="modal-save">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 확인 다이얼로그 -->
+  <div class="modal-overlay" id="confirm-overlay">
+    <div class="modal confirm-modal" id="confirm-modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="confirm-title">확인</h2>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-message"></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="confirm-cancel">취소</button>
+        <button class="btn btn-danger" id="confirm-ok">삭제</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

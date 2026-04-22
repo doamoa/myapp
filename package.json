@@ -1,0 +1,33 @@
+{
+  "name": "warehouse-manager",
+  "version": "1.0.0",
+  "description": "창고 장비 및 비품 규격/제원 관리 프로그램",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^29.0.0",
+    "electron-builder": "^24.9.1"
+  },
+  "build": {
+    "appId": "com.warehouse.manager",
+    "productName": "창고관리",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "src/assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "dependencies": {
+    "kordoc": "^2.2.5"
+  }
+}
